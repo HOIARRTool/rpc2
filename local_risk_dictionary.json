@@ -1,0 +1,50 @@
+{
+  "version": "RPC Local Risk Dictionary v1.0",
+  "scope": "Non-clinical incidents only",
+  "clinical_review_rules": [
+    {"original_code": "CPE408", "reason": "Clinical deterioration / unplanned ICU outcome; review under clinical taxonomy."},
+    {"original_code": "CPE403", "reason": "Triage/access event with a clinical CPE code; review as clinical process."},
+    {"original_code": "CPS306", "reason": "Perioperative delay/readiness event; review as clinical surgical process."},
+    {"original_code": "CPP308", "reason": "Patient care/nutrition event with potential clinical harm."},
+    {"original_code": "CPM201", "reason": "Medication prescribing/order process; review under medication clinical risk."},
+    {"subject_pattern": "report\\s*mmg.*ผิดข้าง|ผิดข้าง.*mmg", "reason": "Wrong-side diagnostic report; review as diagnostic clinical risk."}
+  ],
+  "dictionary": [
+    {"Risk Owner":"SCM – คลัง/ยา/เวชภัณฑ์","Local Risk Code":"SCM-01","Local Risk Group":"Emergency requisition / urgent stock request","field":"subject","pattern":"เบิกยา\\s*ฉุกเฉิน"},
+    {"Risk Owner":"SCM – คลัง/ยา/เวชภัณฑ์","Local Risk Code":"SCM-02","Local Risk Group":"Drug & medical supply stock availability","field":"subject","pattern":"คลังยา.*(ไม่มี|ไม่เพียงพอ)|เวชภัณฑ์.*(ไม่พอ|ไม่เพียงพอ)|alcohol\\s*pad.*ไม่พอ|ไม่มี\\s*extension|ไม่มีเวชภัณฑ์","original_codes":["GOI207","GOI206"]},
+
+    {"Risk Owner":"FIN – การเงิน/สิทธิ/ประกัน","Local Risk Code":"FIN-01","Local Risk Group":"Insurance / entitlement / claim process","field":"subject","pattern":"สิทธิ|ประกัน|กรมธรรม์|เคลม|เบี้ย|วงเงิน|สวัสดิการ|พรบ|ประกันสังคม|โตโยต้า"},
+    {"Risk Owner":"FIN – การเงิน/สิทธิ/ประกัน","Local Risk Code":"FIN-03","Local Risk Group":"Deposit / collection / discharge clearance","field":"subject","pattern":"มัดจำ|รับสภาพหนี้|เก็บชำระ|เคลียร์\\s*finance|ใบเคลียร์|ตามเก็บเงิน"},
+    {"Risk Owner":"FIN – การเงิน/สิทธิ/ประกัน","Local Risk Code":"FIN-02","Local Risk Group":"Billing / charge / payment accuracy","field":"subject","pattern":"ภาษี|คีย์ค่ารักษ|ค่ารักษ|ค่าบริการ|ค่าแพทย์|ค่า\\s*df|ชำระ|คิดเงิน|การเงิน|ปิดบิล|ใบเสร็จ|ใบกำกับภาษี|รับชำระ|ตัดยอด|ราคา.*po|pr|ค่าใช้จ่าย","original_codes":["GOE101"]},
+
+    {"Risk Owner":"IM – เวชระเบียน/สารสนเทศ/IT","Local Risk Code":"IM-05","Local Risk Group":"Privacy / confidentiality","field":"subject","pattern":"การให้ข้อมูลผู้ป่วยกับบุคคลภายนอก|ข้อมูลผู้ป่วย.*บุคคลภายนอก|เปิดเผยข้อมูล"},
+    {"Risk Owner":"IM – เวชระเบียน/สารสนเทศ/IT","Local Risk Code":"IM-01","Local Risk Group":"Patient / document identification mismatch","field":"subject","pattern":"(scan|แนบ|สติ๊กเกอร์|รูปภาพ|รูป|ประวัติ|บัตรนัด|เอกสาร|ชื่อ|hn|vn).*(ผิดคน|ผิดผู้ป่วย)|เปิดประวัติผิดคน|ออกประวัติผิดพลาด|ออกบัตรนัดผู้ป่วยผิดคน"},
+    {"Risk Owner":"IM – เวชระเบียน/สารสนเทศ/IT","Local Risk Code":"IM-03","Local Risk Group":"Medical record availability / filing / turnaround","field":"subject","pattern":"ส่งแฟ้ม.*ล่าช้า|แฟ้ม.*หาย|เอกสาร.*หาย|เอกสาร.*ค้าง|เวชระเบียน.*สูญหาย|ขอเลข\\s*refer|ไม่ได้รับใบแจ้งออกกลับบ้าน|ยาคืนและใบส่งกลับบ้านหาย"},
+    {"Risk Owner":"IM – เวชระเบียน/สารสนเทศ/IT","Local Risk Code":"IM-02","Local Risk Group":"Documentation completeness / accuracy","field":"subject","pattern":"ไม่บันทึก|บันทึก.*(ผิด|คลาดเคลื่อน|ไม่ครบ)|ข้อมูล.*ผิด|ไม่\\s*complete|operative\\s*note|discharge\\s*summary|ใบยินยอม|แก้ไขเอกสาร|ประวัติแพ้ยา|เอกสาร.*ไม่ครบ|ใบรับรองแพทย์ผิด"},
+    {"Risk Owner":"IM – เวชระเบียน/สารสนเทศ/IT","Local Risk Code":"IM-04","Local Risk Group":"IT / system / master data error","field":"subject","pattern":"centrix|ตารางเวรแพทย์|memo|ระบบ.*(ผิด|ล่ม|error)|เลือกวันเกิดเหตุ.*ผิด|คีย์.*ผิด|ไม่ได้ยกเลิก\\s*order|ไม่คีย์ยา|คีย์ยา|โทรศัพท์เสีย|การแก้ไขตารางแพทย์"},
+
+    {"Risk Owner":"ENV – อาคาร/สิ่งแวดล้อม/ความปลอดภัย","Local Risk Code":"ENV-03","Local Risk Group":"Security / access / transport safety","field":"subject","pattern":"บุคคลภายนอก|ประตูหนีไฟ|รักษาความปลอดภัย|รปภ|ขับเร็ว|ปาดหน้า","original_codes":["GPE207"]},
+    {"Risk Owner":"ENV – อาคาร/สิ่งแวดล้อม/ความปลอดภัย","Local Risk Code":"ENV-05","Local Risk Group":"Occupational safety / staff injury","field":"subject","pattern":"เข็มทิ่ม|ทิ่ม.?ตำ|ของมีคม","original_codes":["GPI101"]},
+    {"Risk Owner":"ENV – อาคาร/สิ่งแวดล้อม/ความปลอดภัย","Local Risk Code":"ENV-02","Local Risk Group":"Housekeeping / food / environmental hygiene","field":"subject","pattern":"ถุงใส่ผ้าเปื้อน|ผ้าสกปรก|ความสะอาด|อาหาร.*(สิ่งแปลกปลอม|ตู้เย็น)|ตู้กดน้ำ|เศษตะกอน|แม่บ้าน|ขัดพื้น","original_codes":["GPM2070","GOS201"]},
+    {"Risk Owner":"ENV – อาคาร/สิ่งแวดล้อม/ความปลอดภัย","Local Risk Code":"ENV-01","Local Risk Group":"Facility / utility / maintenance","field":"subject","pattern":"ปลั๊ก|ไฟดับ|น้ำรั่ว|น้ำซึม|น้ำแอร์|เพดาน|โซฟา|ประตูตู้|ซ่อม|โคมไฟ|ช่างเข้าไปทำงาน|ระบบน้ำ|ระบบไฟ","original_codes":["GPE206","GPE205","GPM2063"]},
+    {"Risk Owner":"ENV – อาคาร/สิ่งแวดล้อม/ความปลอดภัย","Local Risk Code":"ENV-04","Local Risk Group":"Equipment / instrument readiness / damage","field":"subject","pattern":"เครื่องมือ|อุปกรณ์|probe|แอมป์ยาแตก|amp.*แตก|เครื่อง.*เสีย|ตรวจสอบเครื่องมือ|อ่างล้างเครื่องมือ","original_codes":["GOI204","GOI205"]},
+
+    {"Risk Owner":"OPS – กระบวนการบริการ/ประสานงาน","Local Risk Code":"OPS-04","Local Risk Group":"Internal logistics / delivery / routing","field":"subject","pattern":"ไม่นำส่ง|ไม่ได้รับเอกสารและภาพถ่าย|ไม่ได้รับอาหารมื้อ|ขนส่ง"},
+    {"Risk Owner":"OPS – กระบวนการบริการ/ประสานงาน","Local Risk Code":"OPS-02","Local Risk Group":"Appointment / access / patient flow","field":"subject","pattern":"นัด|ปฏิเสธรับเคส|ส่งผู้ป่วยผิดแผนก|ส่งคนไข้ผิดแผนก|ไม่ส่งคนไข้|ไม่มาเปิดประ|ลงทะเบียนผิดแผนก|แจ้งการadmit\\s*ผิด|opd\\s*ไม่ฝากเอกสาร\\s*admit|ไม่รอตรวจ|ล่าช้าในการตรวจ|ล่าช้า.*ตรวจรักษา"},
+    {"Risk Owner":"OPS – กระบวนการบริการ/ประสานงาน","Local Risk Code":"OPS-01","Local Risk Group":"Communication / handover / coordination","field":"subject","pattern":"โทรแจ้ง|ไม่ได้โทร|ลืมโทร|ส่งเวร|รับส่งเวร|สื่อสาร|ต่อสาย|โอเปอร์เรเตอร์|operator|รหัสฉุกเฉิน|ไม่ส่งข้อมูล|การรับโทรศัพท์|ติดต่อผิดเบอร์|แพทย์เปลี่ยนคำสั่งตรวจ|ยกเลิก.*x-ray|order\\s*x-ray|order.*lab|new\\s*admit|ไม่มีการแนะนำแผนก","original_codes":["CPP201","CPP202","CPP203","GOI106"]},
+
+    {"Risk Owner":"RM – ข้อร้องเรียน/พฤติกรรมบริการ","Local Risk Code":"RM-01","Local Risk Group":"Complaint / service dissatisfaction","field":"subject","pattern":"ร้องเรียน|ไม่พอใจ|ไม่พึงพอใจ|พูดจาไม่|บริการ.*ไม่|ต้องการห้อง\\s*vip|ปฏิเสธคำขอห้องพัก|รอชำระเงินนาน|รับชำระเงินล่าช้า"},
+    {"Risk Owner":"HR – บุคลากร/สมรรถนะ","Local Risk Code":"HR-01","Local Risk Group":"Staffing / competency / role readiness","field":"subject","pattern":"ขาดบุคลากร|ไม่มีความชำนาญ|ทดลองงาน|บุคลากร.*ไม่พร้อม|ตำแหน่ง.*ไม่"},
+    {"Risk Owner":"OPS – กระบวนการบริการ/ประสานงาน","Local Risk Code":"OPS-03","Local Risk Group":"Service process / SOP non-compliance","field":"subject","pattern":"ไม่ตรวจสอบ|ไม่ทำตามนโยบาย|ไม่ปฏิบัติตาม|ไม่เขียน|ไม่ได้ทำ|ไม่ตามใบ|ไม่แยก|กระบวนการ|ขั้นตอน|ซักประวัติ.*หลายครั้ง"},
+    {"Risk Owner":"GOV – กำกับระบบ/ทรัพยากร","Local Risk Code":"GOV-01","Local Risk Group":"Resource / asset control","field":"subject","pattern":"พวงกุญแจ|ของพรีเมี่ยม|ทรัพยากร|ทะเบียนคุม|ทรัพย์สิน","original_codes":["GOI201","GOI203"]}
+  ],
+  "fallbacks": [
+    {"original_codes":["GPL203","GPL204","GPL205","GOI105","GPS102"],"Risk Owner":"IM – เวชระเบียน/สารสนเทศ/IT","Local Risk Code":"IM-06","Local Risk Group":"Documentation / information – other"},
+    {"original_codes":["GOS102","GOS101","GOP101","GOP201","GOM201","GOM102"],"Risk Owner":"OPS – กระบวนการบริการ/ประสานงาน","Local Risk Code":"OPS-03","Local Risk Group":"Service process / SOP non-compliance"},
+    {"code_prefix":"CPP","Risk Owner":"OPS – กระบวนการบริการ/ประสานงาน","Local Risk Code":"OPS-05","Local Risk Group":"Other patient-service process (non-clinical source)"},
+    {"code_prefix":"CPE","Risk Owner":"OPS – กระบวนการบริการ/ประสานงาน","Local Risk Code":"OPS-05","Local Risk Group":"Other patient-service process (non-clinical source)"},
+    {"code_prefix":"GOI","Risk Owner":"GOV – กำกับระบบ/ทรัพยากร","Local Risk Code":"GOV-01","Local Risk Group":"Resource / information control – other"},
+    {"code_prefix":"GPE","Risk Owner":"ENV – อาคาร/สิ่งแวดล้อม/ความปลอดภัย","Local Risk Code":"ENV-01","Local Risk Group":"Environment / safety – other"},
+    {"code_prefix":"GPM","Risk Owner":"RM – ข้อร้องเรียน/พฤติกรรมบริการ","Local Risk Code":"RM-02","Local Risk Group":"Complaint / service issue – other"}
+  ]
+}
